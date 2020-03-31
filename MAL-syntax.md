@@ -94,7 +94,7 @@ associations {
 | --- | --- | --- |
 | -> | Leads to | The successful compromise of this attack step allows the attacker to consequently compromise further attack steps. |
 |  +> | Append | This affects child assets. One attack step, e.g. _access_, defined under the child includes the expressions defined for _access_ in the parent. Additional expressions defined for the child are appended.
-| <\- | Refers to | Denotes which class of associated assets is affected by the current expression. Typically used in conjunction with Existence and Non-existence. | 
+| <\- | Refers to | Denotes which class of associated assets is affected by the current expression. Used with Existence and Non-existence. | 
 | \| | OR | An OR attack step A can be reached if any of the attack steps which refers to A is reached.
 | & | AND | An AND attack step A can be reached only if all of the attack steps which refer to A are reached.
 | \# | Defense | As opposed to attack steps defences are boolean. A defense step represent the countermeasure of an attack step (e.g., passwordBruteForce attack step can be defended by twoFactorAuthentications defense step). While declaring an asset, it is possible to either enable or disable a defense step by setting the defense step to either TRUE or FALSE.
