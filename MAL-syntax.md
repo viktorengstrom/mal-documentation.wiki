@@ -105,8 +105,8 @@ associations {
 |  /\\ | Intersection | Intersection operations on same-typed sets. (Forward slash + backslash)
 | - | Difference | Difference operations on same-typed sets.
 | X.A | Collect operator | Attack step A of the asset X is referenced. Other asset X is referenced to reach the attack step A. 
-| X*.A | Transitive operator | It can be used to refer many attack steps without writing all of them.
-| X().A | Let substitution | The parentheses after X denote that X should be substituted with the let expression called 'X'. The sequence Y.X().A is also permitted, where Y is a separate asset containing the definition of X.
+| X*.A | Transitive operator | Recursively follow X until the end is reached, then, perform A. For example, _folder.subFolder.subFolder.subFolder.access_ = _folder.subFolder*.access_.
+| X().A | Let substitution | The parentheses after X denote that it refers to let expression labeled 'X'. A is performed on the assets given by X. The sequence Y.X().A is also permitted, where Y is a separate asset containing an expression 'X'.
 | @hidden | Hidden step | (securiCAD only) Attack steps tagged as hidden remain functional but will not be shown in attack paths.
 | @debug | Debug step | (securiCAD only) Attack steps tagged as debug exist while testing but are removed from the language while exporting for securiCAD.
 | @trace | Trace origin | (securiCAD only) Attack steps tagged for tracing force securiCAD into reporting their root cause. The typical use case is highlighting which intermediary assets were involved in a set expression evaluation. For example, which intermediary security policy asset enabled the path _userAccount.assume->action.perform_?
