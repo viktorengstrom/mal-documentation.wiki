@@ -128,7 +128,7 @@ MAL specification follows a coding standard similar to Java. Please consider the
 * Asset names are PascalCased.
 * Attack steps and defense mechanims are camelCased.
 * The attack step definition syntax is '<\type> nameHere @tag [ProbabilityDistribution(params)]'. Tags and probability distributions are optional.
-* The defense mechanism definition syntax is '\# nameHere @tag [bernoulli(p)]'. The tags and Bernoulli distribution are optional.
+* The defense mechanism definition syntax is '\# nameHere @tag [Bernoulli(p)]'. The tags and Bernoulli distribution are optional.
 * Role names are lower case.
 * Comments in MAL files can be introduced by "//"
 * It is recommended that asset names are not repeated in the attack step
