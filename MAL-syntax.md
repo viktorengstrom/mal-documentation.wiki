@@ -1,0 +1,128 @@
+# Language Constituents
+
+The following are commonly used keywords in writing MAL specification:
+* **include "file"** Imports another MAL specification. Enables references to elements defined in a separate specification.
+
+* **category** Similar to a package in Java. A category consists of one or more assets. The category does not bear semantics, it is only there to enable structure for the language developer. 
+
+* **asset** Similar to a class in Java. An asset could represent physical objects (e.g., a network router) or logical objects (e.g., Credentials, or a Network Service). When the MAL compiler generates the Java code from the MAL specifications, an 
+asset is translated into a java class.
+
+* **abstract asset** Similar to asset except it cannot be instantiated. An abstract asset need not have a class but its properties are inherited by its children. So, in Java generated code, an abstract asset will not have a class, and its properties are included in each child asset.
+
+* **extends** Similar to inheritance in Java. An extended asset inherits attack steps and defense steps from its parent asset. Also the asset associations are inherited by its extended assets (e.g. we don't need to create the association for an extended asset X1 to another asset X2, if its parent asset X is already associated with X2.).
+
+* **user info** This keyword is used in MAL to provide information for end-users about the asset and/or the associated attack step and defense mechanism.
+
+* **developer info** This keyword is used by developers of MAL specifications. It tells other MAL writers why the attack step is used and other related information.
+
+* **modeler info** This keyword is used to provide information to modelers or parser developers. It can be used to communicate assumptions or parsing requirements, which would otherwise be ambiguous.
+
+* **let** This keyword is used to associate a given expression with a specific reusable name. The syntax is 'let \<nameHere\> = \<MAL expression?\>'
+
+* **association** Association is analogous to UML class diagram associations. It denotes a potential bidirectional structural relationship (physical or logical) between two assets. The syntax is 'Asset1 [role1] \<multiplicity1\> \<-- AssociationName --\> \<multiplicity2\> [role2] Asset2'. The multiplicity of a composite association can be [1..1], [1..*] or [*..*] on the composite end.
+
+# Basic MAL Example
+
+MAL, like other languages, has its own syntax and alphabet of symbols. Each asset may have attack or defense steps, and can have associations between each other. The MAL symbols can be seen below. The  associations between assets follow the structure of UML class diagrams, where associations are bound to types with cardinalities.
+
+```
+category User {
+    asset UserAccount {
+        | impersonate
+            -> compromise
+        | compromise 
+            -> computer.stealSecret
+    }
+}
+category Hardware {
+    asset Computer {
+        & compromise
+            -> communicate,
+                folder.subFolder*.accessFolder
+        | communicate
+            -> connect
+        | authenticate
+            -> compromise
+        | vulnerability
+            -> compromise
+        & access
+            -> compromise
+        | connect
+            -> access
+        | stealSecret
+            -> compromise
+        | firewallBypass
+            -> firewall.bypass
+        E firewall
+            <- firewall
+            -> access
+    }
+    asset Firewall {
+        & bypass [probability(parameters)]
+            -> computer.access
+        # protected
+            -> bypass
+    }
+    asset Folder {
+        | accessFolder
+            -> findCredentials
+        | findCredentials
+    }
+}
+
+associations {
+    Computer [studentComputer] 1..* <-- Use --> 1 [student] UserAccount
+    Computer [teacherComputer] 1 <-- Use --> 1 [teacher] UserAccount
+    Computer [computer] 1..* <-- Use --> 1..* [person] UserAccount
+    Computer [computer] * <-- Protect --> 1 [firewall] Firewall
+    Computer [computer] * <-- Contains --> * [folder] Folder
+    Folder [folder] 1 <-- Contains --> * [subFolder] Folder
+}
+```
+
+# MAL Symbols
+
+| Symbol | Meaning | Description |
+| --- | --- | --- |
+| -> | Leads to | The successful compromise of this attack step allows the attacker to consequently compromise further attack steps. |
+| <- | TODO | TODO | 
+| \| | OR | An OR attack step A can be reached if any of the attack steps which refers to A is reached.
+| & | AND | An AND attack step A can be reached only if all of the attack steps which refer to A are reached.
+| \# | Defense | As opposed to attack steps defences are boolean. A defense step represent the countermeasure of an attack step (e.g., passwordBruteForce attack step can be defended by twoFactorAuthentications defense step). While declaring an asset, it is possible to either enable or disable a defense step by setting the defense step to either TRUE or FALSE.
+| E | Existence | This symbol is related to $<$-- operator. It is used when the existence of a connected/associated asset must be checked. It acts like a defense but the boolean value is automatically assigned based on the existence of the asset. The example can be seen in Appendix, the firewallProtected attack step under \texttt{Computer} asset.
+| !E | Non-existence | It is the same as above but this time a check for non-existence is being made (i.e. when the associated asset does not exist, the boolean value will be true).
+| [ ]  | TypeOf | Reaching an attack step that traverses a set of assets can now be further specified by child asset if a parent asset has been extended. For example, if Dataflow has children assets Inbound and Outbound, we specify as dataflows[Outbound] 
+| \\/ | Union | Union operations of same-typed sets. 
+|  /\\ | Intersection | Intersection operations on same-typed sets.
+| - | Difference | Difference operations on same-typed sets.
+| X.A | Collect operator | Attack step A of the asset X is referenced. Other asset X is referenced to reach the attack step A. 
+| X*.A | Transitive operator | It can be used to refer many attack steps without writing all of them.
+| () | TODO | TODO
+|  +> | Add operator | This happens to the child asset. One attack step (e.g. access) under the child asset leads to its specific attack steps besides its corresponding attack step of the parent asset.
+| @hidden | Hidden step | (securiCAD only) Attack steps tagged as hidden remain functional but will not be shown in attack paths.
+| @debug | Debug step | (securiCAD only) Attack steps tagged as debug exist while testing but are removed from the language while exporting for securiCAD.
+| @trace | Trace origin | (securiCAD only) Attack steps tagged for tracing force securiCAD into reporting their root cause. The typical use case is highlighting which intermediary assets were involved in a set expression evaluation. For example, which intermediary security policy asset enabled the path _userAccount.assume->action.perform_?
+| TTC | Time-To-Compromise | TTC is a probability distribution reflects an attacker's ability of compromising an asset. Attack steps can have a TTC to execute. the MAL simulations calculate/aggregate TTC for models/scenarios.
+
+# Probability Distributions
+Attack steps may have probability distributions set to express their uncertainties. MAL has four probability distributions to choose from:
+* Bernoulli(p)
+* Binomial(n, p)
+* Exponential(lambda)
+* Gamma(k, theta)
+* LogNormal(mean, sdev)
+* Pareto(x, a)
+* TruncatedNormal(mean, sdev)
+* Uniform(a, b)
+
+# MAL Coding Standard
+MAL specification follows a coding standard similar to Java. Please consider the following coding standard when creating your MAL language.
+* Asset names are PascalCased.
+* Attack steps and defense mechanims are camelCased.
+* The attack step definition syntax is '<type> nameHere @tag [ProbabilityDistribution]'. Tags and probability distributions are optional.
+* The defense mechanism definition syntax TODO
+* Role names are lower case
+* Comments in MAL files can be introduced by "//"
+* It is recommended that asset names are not repeated in the attack step
+* Associations are defined at the end of each MAL specification.
