@@ -93,20 +93,20 @@ associations {
 | Symbol | Meaning | Description |
 | --- | --- | --- |
 | -> | Leads to | The successful compromise of this attack step allows the attacker to consequently compromise further attack steps. |
+|  +> | Append | This affects child assets. One attack step, e.g. _access_, defined under the child includes the expressions defined for _access_ in the parent. Additional expressions defined for the child are appended.
 | <\- | Refers to | Denotes which class of associated assets is affected by the current expression. Typically used in conjunction with Existence and Non-existence. | 
 | \| | OR | An OR attack step A can be reached if any of the attack steps which refers to A is reached.
 | & | AND | An AND attack step A can be reached only if all of the attack steps which refer to A are reached.
 | \# | Defense | As opposed to attack steps defences are boolean. A defense step represent the countermeasure of an attack step (e.g., passwordBruteForce attack step can be defended by twoFactorAuthentications defense step). While declaring an asset, it is possible to either enable or disable a defense step by setting the defense step to either TRUE or FALSE.
-| E | Existence | This symbol is related to $<$-- operator. It is used when the existence of a connected/associated asset must be checked. It acts like a defense but the boolean value is automatically assigned based on the existence of the asset. The example can be seen in Appendix, the firewallProtected attack step under \texttt{Computer} asset.
+| E | Existence | This symbol is related to <- operator. It is used when the existence of a connected/associated asset must be checked. It acts like a defense but the boolean value is automatically assigned based on the existence of the asset. The example can be seen in Appendix, the firewallProtected attack step under Computer asset.
 | !E | Non-existence | It is the same as above but this time a check for non-existence is being made (i.e. when the associated asset does not exist, the boolean value will be true).
 | [ ]  | TypeOf | Reaching an attack step that traverses a set of assets can now be further specified by child asset if a parent asset has been extended. For example, if Dataflow has children assets Inbound and Outbound, we specify as dataflows[Outbound] 
-| \\/ | Union | Union operations of same-typed sets. 
-|  /\\ | Intersection | Intersection operations on same-typed sets.
+| \\/ | Union | Union operations of same-typed sets. (Backslash + forward slash)
+|  /\\ | Intersection | Intersection operations on same-typed sets. (Forward slash + backslash)
 | - | Difference | Difference operations on same-typed sets.
 | X.A | Collect operator | Attack step A of the asset X is referenced. Other asset X is referenced to reach the attack step A. 
 | X*.A | Transitive operator | It can be used to refer many attack steps without writing all of them.
 | X().A | Let substitution | The parentheses after X denote that X should be substituted with the let expression called 'X'. The sequence Y.X().A is also permitted, where Y is a separate asset containing the definition of X.
-|  +> | Add operator | This happens to the child asset. One attack step (e.g. access) under the child asset leads to its specific attack steps besides its corresponding attack step of the parent asset.
 | @hidden | Hidden step | (securiCAD only) Attack steps tagged as hidden remain functional but will not be shown in attack paths.
 | @debug | Debug step | (securiCAD only) Attack steps tagged as debug exist while testing but are removed from the language while exporting for securiCAD.
 | @trace | Trace origin | (securiCAD only) Attack steps tagged for tracing force securiCAD into reporting their root cause. The typical use case is highlighting which intermediary assets were involved in a set expression evaluation. For example, which intermediary security policy asset enabled the path _userAccount.assume->action.perform_?
