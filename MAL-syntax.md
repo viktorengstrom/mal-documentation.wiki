@@ -1,3 +1,7 @@
+# Versioning
+
+This page documents the latest changes based on the foreseeti MAL compiler. The syntax for the legacy compiler can be found [here](https://github.com/mal-lang/mal-documentation/wiki/MAL-Syntax).
+
 # Language Constituents
 
 The following are commonly used keywords in writing MAL specification:
@@ -18,7 +22,7 @@ asset is translated into a java class.
 
 * **modeler info** This keyword is used to provide information to modelers or parser developers. It can be used to communicate assumptions or parsing requirements, which would otherwise be ambiguous.
 
-* **let** This keyword is used to associate a given expression with a specific reusable name. The syntax is 'let \<nameHere\> = \<MAL expression?\>'
+* **let** This keyword is used to associate a given expression with a specific reusable name. The syntax is 'let \<nameHere\> = \<MAL expression\>'. Let expressions can be defined within the scope of entire assets and specific attack steps or defense mechanisms. An extended asset inherits the let expressions of the parent. Let expressions can be referred to across separate assets like attack steps, assuming appropriate associations exists.
 
 * **association** Association is analogous to UML class diagram associations. It denotes a potential bidirectional structural relationship (physical or logical) between two assets. The syntax is 'Asset1 [role1] \<multiplicity1\> \<-- AssociationName --\> \<multiplicity2\> [role2] Asset2'. The multiplicity of a composite association can be [1..1], [1..*] or [*..*] on the composite end.
 
@@ -37,9 +41,12 @@ category User {
 }
 category Hardware {
     asset Computer {
-        & compromise
+        let allFolders = folder.subFolder*        
+
+	& compromise
             -> communicate,
-                folder.subFolder*.accessFolder
+                allFolders().accessFolder
+                // Let substitution
         | communicate
             -> connect
         | authenticate
@@ -86,7 +93,7 @@ associations {
 | Symbol | Meaning | Description |
 | --- | --- | --- |
 | -> | Leads to | The successful compromise of this attack step allows the attacker to consequently compromise further attack steps. |
-| <- | TODO | TODO | 
+| <\- | Refers to | Denotes which class of associated assets is affected by the current expression. Typically used in conjunction with Existence and Non-existence. | 
 | \| | OR | An OR attack step A can be reached if any of the attack steps which refers to A is reached.
 | & | AND | An AND attack step A can be reached only if all of the attack steps which refer to A are reached.
 | \# | Defense | As opposed to attack steps defences are boolean. A defense step represent the countermeasure of an attack step (e.g., passwordBruteForce attack step can be defended by twoFactorAuthentications defense step). While declaring an asset, it is possible to either enable or disable a defense step by setting the defense step to either TRUE or FALSE.
@@ -98,7 +105,7 @@ associations {
 | - | Difference | Difference operations on same-typed sets.
 | X.A | Collect operator | Attack step A of the asset X is referenced. Other asset X is referenced to reach the attack step A. 
 | X*.A | Transitive operator | It can be used to refer many attack steps without writing all of them.
-| () | TODO | TODO
+| X().A | Let substitution | The parentheses after X denote that X should be substituted with the let expression called 'X'. The sequence Y.X().A is also permitted, where Y is a separate asset containing the definition of X.
 |  +> | Add operator | This happens to the child asset. One attack step (e.g. access) under the child asset leads to its specific attack steps besides its corresponding attack step of the parent asset.
 | @hidden | Hidden step | (securiCAD only) Attack steps tagged as hidden remain functional but will not be shown in attack paths.
 | @debug | Debug step | (securiCAD only) Attack steps tagged as debug exist while testing but are removed from the language while exporting for securiCAD.
@@ -109,20 +116,20 @@ associations {
 Attack steps may have probability distributions set to express their uncertainties. MAL has four probability distributions to choose from:
 * Bernoulli(p)
 * Binomial(n, p)
-* Exponential(lambda)
-* Gamma(k, theta)
-* LogNormal(mean, sdev)
-* Pareto(x, a)
-* TruncatedNormal(mean, sdev)
+* Exponential(λ)
+* Gamma(k, θ)
+* LogNormal(μ, σ)
+* Pareto(x, α)
+* TruncatedNormal(μ, σ^2)
 * Uniform(a, b)
 
 # MAL Coding Standard
 MAL specification follows a coding standard similar to Java. Please consider the following coding standard when creating your MAL language.
 * Asset names are PascalCased.
 * Attack steps and defense mechanims are camelCased.
-* The attack step definition syntax is '<type> nameHere @tag [ProbabilityDistribution]'. Tags and probability distributions are optional.
-* The defense mechanism definition syntax TODO
-* Role names are lower case
+* The attack step definition syntax is '<\type> nameHere @tag [ProbabilityDistribution(params)]'. Tags and probability distributions are optional.
+* The defense mechanism definition syntax is '\# nameHere @tag [bernoulli(p)]'. The tags and Bernoulli distribution are optional.
+* Role names are lower case.
 * Comments in MAL files can be introduced by "//"
 * It is recommended that asset names are not repeated in the attack step
 * Associations are defined at the end of each MAL specification.
