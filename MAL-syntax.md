@@ -93,7 +93,7 @@ associations {
 | Symbol | Meaning | Description |
 | --- | --- | --- |
 | -> | Leads to | The successful compromise of this attack step allows the attacker to consequently compromise further attack steps. Also specifies steps affected by defenses and existence checks. |
-|  +> | Append | Child assets only. When parent and child assets have overlapping elements, e.g. _\| access_, the expressions defined for the child _access_ are appended to those of the parent _access_. The child expressions will otherwise override the parent.
+|  +> | Append | Child assets only. When parent and child assets have overlapping elements, e.g. _\| access_, the expressions defined for the child _access_ are appended to those of the parent _access_. The child expressions will otherwise override those of the parent.
 | <\- | Check for | Denotes which class of associated assets is affected by the current expression. Used with Existence and Non-existence. | 
 | \| | OR | An OR attack step A can be reached if any of the attack steps which refers to A is reached.
 | & | AND | An AND attack step A can be reached only if all of the attack steps which refer to A are reached.
