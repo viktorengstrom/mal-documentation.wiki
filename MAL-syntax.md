@@ -126,11 +126,10 @@ Attack steps may have probability distributions set to express their uncertainti
 # MAL Coding Standard
 MAL specification follows a coding standard similar to Java. Please consider the following coding standard when creating your MAL language.
 * Asset names are PascalCased.
-* Attack steps and defense mechanims are camelCased.
+* Attack steps, defense mechanims, and role names are camelCased.
 * The attack step definition syntax is '<\type> nameHere @tag [ProbabilityDistribution(params)]'. Tags and probability distributions are optional.
 * Multiple expressions can be written under both -> and <- operators. They should be delimited by a comma and blank line. Furthermore, the first expression should be on the same line as the operator itself.
 * The defense mechanism definition syntax is '\# nameHere @tag [Bernoulli(p)]'. The tags and Bernoulli distribution are optional.
-* Role names are lower case.
 * Comments in MAL files can be introduced by "//"
 * It is recommended that asset names are not repeated in the attack step
 * Associations are defined at the end of each MAL specification.
