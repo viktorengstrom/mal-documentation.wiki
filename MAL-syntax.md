@@ -1,3 +1,5 @@
+_This is the developers' guide to MAL. For technical details, see the [MAL compiler wiki](https://github.com/mal-lang/malcompiler/wiki/)._
+
 # Versioning
 
 This page documents the latest changes based on the foreseeti MAL compiler. The syntax for the legacy compiler can be found [here](https://github.com/mal-lang/mal-documentation/wiki/MAL-Syntax-(legacy)).
@@ -5,7 +7,9 @@ This page documents the latest changes based on the foreseeti MAL compiler. The 
 # Language Constituents
 
 The following are commonly used keywords in writing MAL specification:
-* **include "file.mal"** Imports another MAL specification. Enables references to assets and elements defined in separate specifications.
+* **define** Defines information for entire MAL projects. The syntax is '\#key: "value"', for example '\#version: "1.0.0". The keys \#id and \#version must be present in every project. For more information, see the [MAL compiler wiki](https://github.com/mal-lang/malcompiler/wiki/MAL-language-specification#define).
+
+* **include "path/to/specification.mal"** Imports another MAL specification. Enables references to assets and elements defined in separate specifications. Paths are relative to the specification with the include statement.
 
 * **category** Similar to a package in Java. A category consists of one or more assets. The category does not bear semantics, it is only there to enable structure for the language developer. 
 
@@ -113,6 +117,9 @@ associations {
 | TTC | Time-To-Compromise | TTC is a probability distribution reflects an attacker's ability of compromising an asset. Attack steps can have a TTC to execute. the MAL simulations calculate/aggregate TTC for models/scenarios.
 
 # Probability Distributions
+
+_For detailed information regarding distributions, see [Supported distribution functions (MAL compiler)](https://github.com/mal-lang/malcompiler/wiki/Supported-distribution-functions)._
+
 Attack steps may have probability distributions set to express their uncertainties. MAL has the following to choose from:
 * Bernoulli(p)
 * Binomial(n, p)
