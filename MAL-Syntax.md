@@ -109,7 +109,7 @@ associations {
 |  /\\ | Intersection | Intersection operations on same-typed sets. (Forward slash + backslash)
 | - | Difference | Difference operations on same-typed sets.
 | X.A | Collect operator | Attack step A of the asset X is referenced. Other asset X is referenced to reach the attack step A. 
-| X*.A | Transitive operator | Recursively follow X until the end is reached, then, perform A. For example, _folder.subFolder.subFolder.subFolder.access_ = _folder.subFolder*.access_.
+| X*.A | Transitive operator | Recursively follow X until the end is reached, then, perform A. For example, _folder.subFolder.subFolder.subFolder.access_ = _folder.subFolder*.access_. Hanging transition are allowed for let expression, e.g., _let allFolders = folders.subFolder*_.
 | X().A | Let substitution | The parentheses after X denote that it refers to the let expression labeled 'X'. A is performed on the assets given by X.
 | @hidden | Hidden step | (securiCAD only) Attack steps tagged as hidden remain functional but will not be shown in attack paths.
 | @debug | Debug step | (securiCAD only) Attack steps tagged as debug exist while testing but are removed from the language while exporting for securiCAD.
