@@ -457,7 +457,7 @@ E hasWebCamera
  -> hijackWebCamera
 
 // Interpretation
-If the system, e.g. a laptop, has a built-in camera, then it can be attacked.
+If the system, e.g. a laptop, has a built-in camera, then the camera asset be attacked.
 ```
 
 ### Non-existence (!E)
@@ -492,13 +492,129 @@ E existenceCheck
  -> step2
 
 // Intuition
-Specifies all pre
+Specifies all preconditions to check for existence and non-existence checks.
 
 // Example:
-!E noWebCamera
- <- hardware[Camera]
- -> hijackWebCamera
+TODO
 
 // Interpretation:
-If the system, e.g. a laptop, does not have a built-in or external camera, then it cannot be attacked.
+TODO
+```
+
+### TypeOf ([])
+```
+// Simplified syntax
+| step1
+  -> assets[Foo].bar
+
+// Intuition
+Designates a sub-class Foo of some associated asset to perform operations on.
+
+// Example:
+| attackLinux
+  -> computers[LinuxMachine].attack
+
+// Interpretation:
+The step attackLinux only affects associated computers of the LinuxMachine sub-class.
+```
+
+### Union (\/)
+```
+// Simplified syntax
+foo \/ bar
+
+// Intuition
+Designates the union of the sets of associated assets designated by the roles foo and bar.
+
+// Example:
+| attackWindowsOrLinux
+  -> computers[WindowsMachine] \/ computers[LinuxMachine]
+
+// Interpretation
+The step attackWindowsOrLinux affects all associated Windows and Linux machines.
+```
+
+### Intersection (/\)
+```
+// Simplified syntax
+foo /\ bar
+
+// Intuition
+Designates the intersection of the sets of associated assets designated by the roles foo and bar.
+
+// Example
+| attackWindowsAndLinux
+  -> computers.operatingSystems[Windows] /\ computers.operatingSystems[Linux]
+
+// Interpretation
+The step attackWindowsAndLinux affects only the set of associated computers which has both Windows and Linux installed.
+```
+
+### Difference (-)
+```
+// Simplified syntax
+foo - bar
+
+// Intuition
+Designates the intersection of the sets of associated assets designated by the roles foo and bar.
+
+// Example
+| attackWindowsNotLinux
+  -> computers.operatingSystems[Windows] - computers.operatingSystems[Linux]
+
+// Interpretation
+The step attackWindowsNotLinux affects only the set of associated computers which has Windows, but not Linux, installed.
+```
+
+### Collect operator (X.A)
+```
+// Simplified syntax
+foo.bar
+
+// Intuition
+Designates the element or role bar defined for foo.
+
+// Example
+Asset Computer
+{
+  operatingSystems.hack
+}
+// Interpretation
+Refers to the attack step 'hack' for all operating systems associated with Computer assets.
+```
+
+### Transitive operator (X*.A)
+```
+// Simplified syntax
+foo*.bar
+
+// Intuition
+Recursively follows foo until the end is reached, then, performs bar.
+
+// Example
+Asset Computer
+{
+  folders.subFolder*.access
+}
+// Interpretation
+Refers to all folders associated with computer assets. Recursively follows all subFolder associations as far as possible, then, performs access.
+```
+
+### Let substitution (X().A)
+```
+// Simplified syntax
+let foo = bar,
+foo().step
+
+// Intuition
+Substitutes foo() with the contents of the corresponding let expression, i.e., foo().step = bar.step.
+
+// Example
+Asset Computer
+{
+  let allFolders = folders.subFolder*,
+  allFolders().access
+}
+// Interpretation
+Refers to all folders associated with computer assets. Recursively follows all subFolder associations as far as possible, then, performs access.
 ```
