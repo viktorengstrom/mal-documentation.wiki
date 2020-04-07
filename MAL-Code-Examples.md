@@ -319,3 +319,186 @@ Computer [host] 1 <-- runs --> 1-* [os] OperatingSystem
 //Interpretation
 One Computer must be associated with at least one type of operating system. References from Computer assets to its associated OperatingSystem assets use the format 'os.attackStep'. Reverse references from OperatingSystem assets to the underling Computer use the format 'host.attackStep'.
 ```
+
+
+
+## MAL Symbols
+### Leads to (->)
+```
+// Simplified syntax
+| step1
+   -> step2,
+      step3
+
+// Intuition
+If step 1 is reached, then, this leads to the subsequent steps 2 and 3.
+
+// Example
+| authenticate
+  -> readData,
+     writeData,
+     deleteData
+
+//Interpretation
+If the attacker gains authenticated access, they can now attempt to read, write, and delete data as a result.
+```
+
+### Append (+>)
+```
+// Simplified syntax
+asset Parent
+{
+  | step1
+    -> foo
+}
+
+asset Child extends Parent
+{
+  | step1
+    +> [foo,] // 'foo,' is implicit.
+       bar
+}
+// Intuition
+The element step1 is defined multiple times in the inheritance hierarchy. Rather than overriding the Parent logic, add any new logic from Child to the pre-existing logic.
+
+// Example
+asset OperatingSystem
+{
+  | spyware
+    -> logKeystrokes
+}
+
+asset Linux
+{
+  | spyware
+    +> readBashHistory
+}
+
+//Interpretation
+If a system is infected with spyware, the user's keystrokes may be logged. Additionally, it is assumed that spyware might both log keystrokes and read the Bash history file on Linux systems.
+```
+
+### OR-step (|)
+```
+// Simplified syntax
+| step1
+  -> step3
+| step2
+  -> step3
+| step3
+
+// Intuition
+Reaching either step1 or step2 is enough to reach step3.
+
+// Example
+| guessPassword
+  -> authenticate
+| stealPassword
+  -> authenticate
+| authenticate
+
+//Interpretation
+An attacker may either guess or steal a password to obtain authenticated access to some asset.
+```
+
+### AND-step (&)
+```
+// Simplified syntax
+| step1
+  -> step3
+| step2
+  -> step3
+& step3
+
+// Intuition
+Reaching both step1 or step2 is required to reach step3.
+
+// Example
+| obtainPassword
+  -> authenticate
+| obtainMFAToken
+  -> authenticate
+& authenticate
+
+//Interpretation
+Attacking an asset with multi-factor authentication requires the attacker to obtain both the password and the additional code, e.g., produced by a separate authenticator or sent via text messages to a user.
+```
+
+### Defense
+```
+// Simplified syntax
+# step1
+ -> step2
+
+// Intuition
+If "step1" is done (enabled, implemented; imp(step1) = 1), then "step2" is not reachable by the attacker
+
+// Example
+# encrypted
+ -> read
+
+// Interpretation
+If data is encrypted, then it cannot be read.
+```
+
+### Existence (E)
+```
+//Simplified syntax
+E existenceCheck
+ <- preconditions
+ -> step1
+
+// Intuition
+If the preconditions for the existenceCheck are satisfied, then "step1" becomes reachable.
+
+// Example
+E hasWebCamera
+ <- hardware[Camera]
+ -> hijackWebCamera
+
+// Interpretation
+If the system, e.g. a laptop, has a built-in camera, then it can be attacked.
+```
+
+### Non-existence (!E)
+```
+// Simplified syntax
+!E nonExistenceCheck
+ <- preconditions
+ -> step1
+
+// Intuition
+If the preconditions for the nonExistenceCheck are NOT satisfied, then "step1" becomes reachable.
+
+// Example:
+!E noAntiMalwareInstalled
+ <- applications[AntiMalware]
+ -> infectWithMalware
+
+// Interpretation:
+If anti-malware software not present on a host system, then it can be infected with malware.
+```
+
+### Preconditions (<-)
+```
+// Simplified syntax
+E existenceCheck
+ <- precondition1,
+    precondition2
+ -> step1
+!E nonExistenceCheck
+ <- preconditionA,
+    preconditionB
+ -> step2
+
+// Intuition
+Specifies all pre
+
+// Example:
+!E noWebCamera
+ <- hardware[Camera]
+ -> hijackWebCamera
+
+// Interpretation:
+If the system, e.g. a laptop, does not have a built-in or external camera, then it cannot be attacked.
+```
