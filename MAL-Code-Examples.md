@@ -452,9 +452,9 @@ E existenceCheck
 If the preconditions for the existenceCheck are satisfied, then "step1" becomes reachable.
 
 // Example
-E hasWebCamera
+E hasCamera
  <- hardware[Camera]
- -> hijackWebCamera
+ -> hijackCamera
 
 // Interpretation
 If the system, e.g. a laptop, has a built-in camera, then the camera asset be attacked.
@@ -479,7 +479,7 @@ If the preconditions for the nonExistenceCheck are NOT satisfied, then "step1" b
 If anti-malware software not present on a host system, then it can be infected with malware.
 ```
 
-### Preconditions (<-)
+### Check for (<-)
 ```
 // Simplified syntax
 E existenceCheck
@@ -492,7 +492,7 @@ E existenceCheck
  -> step2
 
 // Intuition
-Specifies all preconditions to check for existence and non-existence checks.
+Specifies all preconditions to check for existence and non-existence checks. Either precondition1 or precondition2 must exist to reach step1. Similarly, preconditionA or preconditionB must NOT exist to reach step2.
 
 // Example:
 TODO
@@ -617,4 +617,151 @@ Asset Computer
 }
 // Interpretation
 Refers to all folders associated with computer assets. Recursively follows all subFolder associations as far as possible, then, performs access.
+```
+
+### Hidden step
+```
+// Simplified syntax
+| foo @hidden
+  -> bar
+| bar
+
+// Intuition
+The step foo is functional but will not be visualized by securiCAD. The step bar appears normally.
+
+// Example
+Asset Password
+{
+  | guess
+    -> accounts.passwordObtained
+}
+
+Asset MFAToken
+{
+  | steal
+    -> accounts.tokenObtained
+}
+
+Asset Account
+{
+  | passwordObtained @hidden
+    -> compromise
+  | tokenObtained @hidden
+    -> compromise
+  & compromise
+}
+// Interpretation
+Compromising the Account requires both a password and multi-factor authentication token. Guessing the password, stealing the token, and compromising the account will be reported. However, the "helpers" passwordObtained and tokenObtained are informative end users and are, therefore, not visualized.
+```
+
+### Debug step
+```
+// Simplified syntax
+asset HelloWorld
+{
+| step 
+  -> let someAssets = foo /\ bar,
+     someAssets[Foo].test
+}
+
+asset Foo
+{
+| test @debug
+}
+// Intuition
+The step test can be called to control which Foo assets were included after the intersection operation during development. Both someAssets[Foo].test and the test step itself will be removed upon packaging a production version.
+
+// Example
+Asset Computer
+{
+  | findWindowsAndLinux
+    -> let allTargets = computers.operatingSystems[Windows] /\ computers.operatingSystems[Linux],
+       allTargets[Windows].foundWindows
+}
+
+Asset Windows extends OperatingSystem
+{
+  | foundWindows @debug
+}
+
+// Interpretation
+The let expression attempts to find all associated computers with both Windows and Linux installed. Before writing more logic, the foundWindows step is used to test if all Windows hosts were found as expected while testing the language. Since foundWindows has no value outside of testing, it can be omitted when shipping for securiCAD.
+```
+
+### Trace origin
+```
+// Simplified syntax
+asset Gamma
+{
+  & activate @trace
+  | calledByAlpha
+    -> activate
+  | calledByBeta
+    -> activate
+}
+
+asset Alpha
+{
+  | goToBeta
+    -> let allBeta = allGamma.allBeta,
+       let someBeta = myBeta /\ allBeta,
+       someBeta.calledByAlpha,
+       someBeta.foo
+}
+
+asset Beta
+  | foo
+    -> myGamma.calledByBeta
+
+// Intuition
+Alpha can only reach Beta through Gamma. However, the path resulting from someBeta would only display Alpha->Beta. The involved Gamma assets would be omitted, even with the activate step in place. However, by tracing activate, securiCAD will show all relationships between Alpha, Beta, and Gamma.
+
+// Example
+
+asset Policy {
+  & satisfy @trace
+  | calledByUser
+    -> satisfy
+  | calledByHost
+    -> satisfy
+}
+
+asset User {
+  let effectivePolicies = policies
+  let policyReachableHosts = policies.hosts
+
+  | compromise
+    -> effectivePolicies.calledByUser,
+       policyReachableHosts.connect
+}
+
+asset Host {
+  let effectivePolicies = policies
+  | connect
+    -> effectivePolicies.calledByHost
+
+}
+// Interpretation
+The security Policy determines which Host machines any User may communicate with. However, policyReachableHosts.connect only provides the path User->Host and omits the offending Policy. Therefore, the satisfy step is traced in the Policy asset.
+```
+
+### Risk type
+```
+// Simplified syntax
+| stepC {C}
+| stepCI {C, I}
+| stepCIA {C, I, A}
+
+// Intuition
+Reaching step C harms confidentiality. Reaching step CI harms confidentiality and integrity. Step CIA harms confidentiality, integrity, and availability.
+
+// Example
+
+asset Data {
+  | read {C}
+  | append {I}
+  | fullAccess {C, I, A}
+
+// Interpretation
+Unauthorized reads harms confidentiality. Being able to append information harms the integrity of the data. Having full access potentially harms all security properties.
 ```
