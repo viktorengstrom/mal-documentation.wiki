@@ -36,12 +36,12 @@ asset is translated into a java class.
 | --- | --- | --- |
 | -> | Leads to | The successful compromise of this attack step allows the attacker to consequently compromise further attack steps. Also specifies steps affected by defenses and existence checks. |
 |  +> | Append | Child assets only. When parent and child assets have overlapping elements, e.g. _\| access_, the expressions defined for the child _access_ are appended to those of the parent _access_. The child expressions will otherwise override those of the parent.
-| <\- | Check for | Denotes which class of associated assets is affected by the current expression. Used with Existence and Non-existence. | 
 | \| | OR | An OR attack step A can be reached if any of the attack steps which refers to A is reached.
 | & | AND | An AND attack step A can be reached only if all of the attack steps which refer to A are reached.
 | \# | Defense | As opposed to attack steps defenses are boolean. A defense step represents the countermeasure of an attack step (e.g., passwordBruteForce attack step can be defended by twoFactorAuthentications defense step). While declaring an asset, it is possible to either enable or disable a defense step by setting the defense step to either TRUE or FALSE. It is also possible to assign a Bernoulli distribution to govern the activation.
-| E | Existence | This symbol is related to <- operator. It is used when the existence of a connected/associated asset must be checked. It acts like a defense but the boolean value is automatically assigned based on the existence of the asset.
-| !E | Non-existence | It is the same as above but this time a check for non-existence is being made (i.e. when the associated asset does not exist, the boolean value will be true).
+| <\- | Check for | Denotes which associated assets are affected by the current expression. Used to specify preconditions for Existence and Non-existence. | 
+| E | Existence | It is used when the existence of connected/associated assets, given by <-, must be checked. The specified attack steps are reachable when at least one designated asset exist.
+| !E | Non-existence | It is the same as Existence, except the specified attack steps are reachable when at least one designated asset does NOT exist.
 | [ ]  | TypeOf | Reaching an attack step that traverses a set of assets can now be further specified by child asset if a parent asset has been extended. For example, if Dataflow has children assets Inbound and Outbound, we specify as dataflows[Outbound] 
 | \\/ | Union | Union operations of same-typed sets. (Backslash + forward slash)
 |  /\\ | Intersection | Intersection operations on same-typed sets. (Forward slash + backslash)
