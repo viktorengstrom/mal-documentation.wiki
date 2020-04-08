@@ -30,68 +30,6 @@ asset is translated into a java class.
 
 * **association** Association is analogous to UML class diagram associations. It denotes a potential bidirectional structural relationship (physical or logical) between two assets. The syntax is 'Asset1 [role1] \<multiplicity1\> \<-- AssociationName --\> \<multiplicity2\> [role2] Asset2'. The multiplicity of a composite association can be [1], [1..*] or [\*] on the composite end. Role names determine the directional references to other assets used in code. For example, Asset1 references Asset2 as _role2.A_, where A is an attack step. Conversely, Asset2 references Asset1 as _role1.A_. 
 
-# Basic MAL Example
-
-MAL, like other languages, has its own syntax and alphabet of symbols. Each asset may have attack or defense steps, and can have associations between each other. The MAL symbols can be seen below. The  associations between assets follow the structure of UML class diagrams, where associations are bound to types with cardinalities.
-
-```
-category User {
-    asset UserAccount {
-        | impersonate
-            -> compromise
-        | compromise 
-            -> computer.stealSecret
-    }
-}
-category Hardware {
-    asset Computer {
-        let allFolders = folder.subFolder*        
-
-	& compromise
-            -> communicate,
-                allFolders().accessFolder
-                // Let substitution
-        | communicate
-            -> connect
-        | authenticate
-            -> compromise
-        | vulnerability
-            -> compromise
-        & access
-            -> compromise
-        | connect
-            -> access
-        | stealSecret
-            -> compromise
-        | firewallBypass
-            -> firewall.bypass
-        E firewall
-            <- firewall
-            -> access
-    }
-    asset Firewall {
-        & bypass [probability(parameters)]
-            -> computer.access
-        # protected
-            -> bypass
-    }
-    asset Folder {
-        | accessFolder
-            -> findCredentials
-        | findCredentials
-    }
-}
-
-associations {
-    Computer [studentComputer] 1..* <-- Use --> 1 [student] UserAccount
-    Computer [teacherComputer] 1 <-- Use --> 1 [teacher] UserAccount
-    Computer [computer] 1..* <-- Use --> 1..* [person] UserAccount
-    Computer [computer] * <-- Protect --> 1 [firewall] Firewall
-    Computer [computer] * <-- Contains --> * [folder] Folder
-    Folder [folder] 1 <-- Contains --> * [subFolder] Folder
-}
-```
-
 # MAL Symbols
 
 | Symbol | Meaning | Description |
