@@ -10,21 +10,14 @@ category System {
         let allFolders = folder.subFolder*        
 
 	& compromise
-            ->  firewall.computers.communicate,
-                allFolders().accessFolder
+            ->  allFolders().accessFolder
                 // Let substitution
-        | communicate
-            -> connect
-        | authenticate
-            -> compromise
         | vulnerability
             -> compromise
         & access
             -> compromise
         | connect
             -> access
-        | stealSecret
-            -> compromise
         | firewallBypassed @hidden
             -> access
         E firewallExists
@@ -34,12 +27,6 @@ category System {
             <- firewall
             -> firewallBypassed
     }
-    asset Firewall {
-        & bypass [Bernoulli(0.2)]
-            -> computer.firewallBypassed
-        # hardened
-            -> bypass
-    }
     asset Folder {
         | accessFolder
             -> findCredentials
@@ -48,19 +35,15 @@ category System {
 }
 
 category Security {
-    asset UserAccount {
-        | impersonate
-            -> assume
-        | assume 
-            -> computer.stealSecret
+    asset Firewall {
+        & bypass [Bernoulli(0.2)]
+            -> computer.firewallBypassed
+        # hardened
+            -> bypass
     }
-    asset Credentials {
-        | compromise
-             -> account.impersonate
 }
 
 associations {
-    Computer [computer] 1..* <-- Use --> 1..* [person] UserAccount
     Computer [computers] * <-- Protect --> 1 [firewall] Firewall
     Computer [computer] * <-- Contains --> * [folder] Folder
     Folder [folder] 1 <-- Contains --> * [subFolder] Folder
@@ -577,7 +560,7 @@ The step attackWindowsNotLinux affects only the set of associated computers whic
 foo.bar
 
 // Intuition
-Designates the element or role bar defined for foo.
+Designates the all associated assets foo, then, the assets or elements bar.
 
 // Example
 Asset Computer
@@ -763,8 +746,8 @@ Reaching step C harms confidentiality. Reaching step CI harms confidentiality an
 // Example
 
 asset Data {
-  | read {C}
-  | append {I}
+  | readOnly {C}
+  | readAndAppend {C, I}
   | fullAccess {C, I, A}
 
 // Interpretation
