@@ -9,16 +9,7 @@ category System {
     asset Computer {
         let allFolders = folder.subFolder*        
 
-	& compromise
-            ->  allFolders().accessFolder
-                // Let substitution
-        | vulnerability
-            -> compromise
-        & access
-            -> compromise
         | connect
-            -> access
-        | firewallBypassed @hidden
             -> access
         E firewallExists
             <- firewall
@@ -26,11 +17,20 @@ category System {
         E! noFirewall
             <- firewall
             -> firewallBypassed
+        | firewallBypassed @hidden
+            -> access
+        | vulnerability
+            -> compromise
+        & access
+            -> compromise
+	& compromise
+            ->  allFolders().accessFolder
+                // Let substitution
     }
     asset Folder {
         | accessFolder
-            -> findCredentials
-        | stealCredentials
+            -> stealSecrets
+        | stealSecrets
     }
 }
 
