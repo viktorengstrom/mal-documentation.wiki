@@ -5,20 +5,12 @@ _This page contains MAL source code examples. For a syntax overview, see [MAL Sy
 MAL, like other languages, has its own syntax and alphabet of symbols. Each asset may have attack or defense steps, and can have associations between each other. The MAL symbols can be seen below. The associations between assets follow the structure of UML class diagrams, where associations are bound to types with cardinalities.
 
 ```
-category User {
-    asset UserAccount {
-        | impersonate
-            -> compromise
-        | compromise 
-            -> computer.stealSecret
-    }
-}
-category Hardware {
+category System {
     asset Computer {
         let allFolders = folder.subFolder*        
 
 	& compromise
-            -> communicate,
+            ->  firewall.computers.communicate,
                 allFolders().accessFolder
                 // Let substitution
         | communicate
@@ -33,30 +25,43 @@ category Hardware {
             -> access
         | stealSecret
             -> compromise
-        | firewallBypass
-            -> firewall.bypass
-        E firewall
-            <- firewall
+        | firewallBypassed @hidden
             -> access
+        E firewallExists
+            <- firewall
+            -> firewall.bypass
+        E! noFirewall
+            <- firewall
+            -> firewallBypassed
     }
     asset Firewall {
-        & bypass [probability(parameters)]
-            -> computer.access
-        # protected
+        & bypass [Bernoulli(0.2)]
+            -> computer.firewallBypassed
+        # hardened
             -> bypass
     }
     asset Folder {
         | accessFolder
             -> findCredentials
-        | findCredentials
+        | stealCredentials
     }
 }
 
+category Security {
+    asset UserAccount {
+        | impersonate
+            -> assume
+        | assume 
+            -> computer.stealSecret
+    }
+    asset Credentials {
+        | compromise
+             -> account.impersonate
+}
+
 associations {
-    Computer [studentComputer] 1..* <-- Use --> 1 [student] UserAccount
-    Computer [teacherComputer] 1 <-- Use --> 1 [teacher] UserAccount
     Computer [computer] 1..* <-- Use --> 1..* [person] UserAccount
-    Computer [computer] * <-- Protect --> 1 [firewall] Firewall
+    Computer [computers] * <-- Protect --> 1 [firewall] Firewall
     Computer [computer] * <-- Contains --> * [folder] Folder
     Folder [folder] 1 <-- Contains --> * [subFolder] Folder
 }
