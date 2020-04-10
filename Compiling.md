@@ -5,7 +5,7 @@ Instructions regarding the MAL compiler and the MAL project structure can be fou
 # Compilation primer
 _For detailed instructions, see [building exampleLang and running unit tests (exampleLang)](https://github.com/mal-lang/exampleLang/blob/master/README.md#building-examplelang-and-running-the-unit-tests)._
 
-_For instructions regarding how to write unit tests, see [Instantiating Language Models](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models)._
+_For instructions regarding how to write tests, see [Instantiating Language Models](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models)._
 
 ## Compile and run unit tests
 ```
