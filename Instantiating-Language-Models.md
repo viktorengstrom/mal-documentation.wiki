@@ -91,13 +91,18 @@ public void deleteModel() {
 ```
 This function is executed after each test case. The code above clears out all lingering assets between each test.
 
-## Instantiating Assets
+## Writing Test Cases
+### Complete Test Case Example
+TODO
+
+### Dissecting the Test Case
+#### Instantiating Assets
 ```
 MyAsset assetName = new MyAsset("NameForTestPrintOuts");
 ```
 Each non-abstract `Asset` defined with MAL has its own Java class definition. They are instantiated like regular Java objects. The string `NameForTestPrintOuts` represents the object instance in test log printouts.
 
-## Define Associations
+#### Define Associations
 ```
 Computer computer = new Computer("Linux");
 User alice = new User("Alice");
@@ -108,18 +113,24 @@ Computer.addUsers(alice);
 
 Every asset has an automatically generated add function for every association. Their names are determined by the roles defined in the MAL specifications. Add functions always have the form `add<Role>`, where the first letter of the role name is __always capitalized_.
 
-## Specify Attacker Starting Points
+#### Specify Attacker Starting Points
 ```
 Attacker attacker = new Attacker();
 attacker.addAttackPoint(computer.attemptToHack);
 ```
 **One** attacker object must be instantiated for **every test case**. The `addAttackPoint` function is used to specify which attack steps are compromised upon starting the simulation. In this example, `attemptToHack` is an attack step for an instantiated Computer asset.
 
-## Run the Simulation and Test Assertions
+#### Run the Simulation and Test Assertions
 ```
+Attacker attacker = new Attacker();
+attacker.addAttackPoint(computer.attemptToHack);
 attacker.attack();
-```
 
+computer.hacked.assertCompromisedInstantaneously();
+```
+Calling `attack()` for the Attacker object without parameters starts the simulation. **Nothing will happen unless this is called**. The last step is to write assertion clauses. These check whether the specified attack steps were reachable or unreachable. The test succeeds if all results conformed to the assertions. The test fails if at least one contradiction is produced. In this example, the attacker starts by attempting to hack a computer asset. The assertion checks if the corresponding `hacked` steps was reached as expected.
+
+## Assertion Methods
 | Assertion method | Description
 | --- | --- |
 | assertUncompromised() | Check for unsuccessful compromise of the attack step.
