@@ -13,8 +13,90 @@ There are two distinct styles of test case definitions, sequential and model-bas
 
 # Writing Test Cases
 ## Setting Up
+### Complete Test File Skeleton
+```
+package <SameAsLanguageID>.test
+import core.Attacker;
+import core.Asset;
+import core.AttackStep;
+import core.Defense;
+import core.AttackStepMax;
+import core.AttackStepMin;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
+
+public class Test<SameAsFileName> {
+
+    @Test
+    @DisplayName("An example test case")
+    public void testExampleCase() {
+        //Test code here...
+    }
+
+    @AfterEach
+    public void deleteModel() {
+        // Clean up before each test
+        Asset.allAssets.clear();
+        AttackStep.allAttackSteps.clear();
+        Defense.allDefenses.clear();
+    }
+}
+
+```
+### Dissecting the Test File Skeleton
+#### Package Definition
+```
+package <SameAsLanguageID>.test;
+```
+The first line in each file should be the package definition. This is the same as the project ID for the MAL project excecpt `.test` is appended.
+
+#### Import Statements
+```
+import core.*;
+```
+Every test file typically begins by importing fundamental MAL components. These are `Attacker`, `AttackStep`, `Asset`, `Defense`, `AttackStepMin`, and `AttackStepMax`. Importing all of them is not necessary. Only import the ones actually used.
+
+```
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
+```
+The appropriate JUnit components must be imported to run tests. The `Test` component is necessary for defining test cases. `AfterEach` is typically used to remove lingering objects before each test case. `DisplayName` allows for setting custom display names, commonly shown in IDEs. Any JUnit components may be imported but the three mentioned are the most common.
+
+#### Test Class Declaration
+```
+public class Test<SameAsFileName> {...}
+```
+Defines the class containing test case definitions. The class name must be identical to the file name, excluding the file extension.
+
+#### Test Case Definition
+```    
+@Test
+@DisplayName("An example test case")
+public void testExampleCase() {
+    //Test code here...
+}
+```
+`@Test` designates the function as a test case. `@DisplayName` sets a custom name for the case. JUnit test cases must always be declared as `public` functions without return types (`void`). The test code is regular java code following the 4-part MAL test case structure. Test cases can be defined in any order since JUnit randomizes the order each time tests are run.
+
+```    
+@AfterEach
+public void deleteModel() {
+    Asset.allAssets.clear();
+    AttackStep.allAttackSteps.clear();
+    Defense.allDefenses.clear();
+}
+```
+This function is executed after each test case. The code above clears out all lingering assets between each test.
 
 ## Instantiating Assets
+```
+MyAsset assetName = new MyAsset("NameForTestPrintOuts");
+```
+Each non-abstract `Asset` defined with MAL has its own Java class definition. They are instantiated like regular Java objects. The string `NameForTestPrintOuts` represents the object instance in test log printouts.
+
 ## Define Associations
 ## Specify Attacker Starting Points
 ## Run the Simulation and Test Assertions
