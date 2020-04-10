@@ -437,7 +437,7 @@ E existenceCheck
  -> step1
 
 // Intuition
-If the preconditions for the existenceCheck are satisfied, then "step1" becomes reachable.
+If some preconditions for the existenceCheck are satisfied, then "step1" becomes reachable.
 
 // Example
 E hasCamera
@@ -456,7 +456,7 @@ If the system, e.g. a laptop, has a built-in camera, then the camera asset be at
  -> step1
 
 // Intuition
-If the preconditions for the nonExistenceCheck are NOT satisfied, then "step1" becomes reachable.
+If any preconditions for the nonExistenceCheck are NOT satisfied, then "step1" becomes reachable.
 
 // Example:
 !E noAntiMalwareInstalled
@@ -467,7 +467,7 @@ If the preconditions for the nonExistenceCheck are NOT satisfied, then "step1" b
 If anti-malware software not present on a host system, then it can be infected with malware.
 ```
 
-### Check for (<-)
+### Require (<-)
 ```
 // Simplified syntax
 E existenceCheck
@@ -480,7 +480,7 @@ E existenceCheck
  -> step2
 
 // Intuition
-Specifies all preconditions to check for existence and non-existence checks. Either precondition1 or precondition2 must exist to reach step1. Similarly, preconditionA or preconditionB must NOT exist to reach step2.
+Specifies all preconditions to check for existence and non-existence checks. Either precondition1 or precondition2 must exist to reach step1. Similarly, either preconditionA or preconditionB must NOT exist to reach step2.
 
 // Example:
 TODO
