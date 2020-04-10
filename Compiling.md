@@ -1,9 +1,11 @@
 # Installation
 
-Instruction regardingthe compiler and the MAL project structure can be found in the [exampleLang README](https://github.com/mal-lang/exampleLang/blob/master/README.md).
+Instruction regarding the compiler and the MAL project structure can be found in the [exampleLang README](https://github.com/mal-lang/exampleLang/blob/master/README.md).
 
 # Compilation primer
 _For detailed instructions, see [exampleLang](https://github.com/mal-lang/exampleLang/blob/master/README.md#building-examplelang-and-running-the-unit-tests)._
+
+_For instructions regarding how to write unit tests, see [Instantiating Language Models](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models)._
 
 ## Compile and run unit tests
 ```
