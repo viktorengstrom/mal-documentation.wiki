@@ -26,3 +26,15 @@ It must be noted that a DSL project in MAL is in fact a Java Maven project. The 
 For the test case(s) to be run and the simulations results to be produced it is needed to compile and run the DSL's Maven project of the language using the following command in the terminal:
 
 `mvn clean install`
+
+```
+| Assertion method | Description
+| --- | --- |
+| assertUncompromised() | Check for unsuccessful compromise of the attack step.
+| assertUncompromisedFrom(parent) | Check for unsuccessful compromise of the attack step from the specified parent attack step.
+| assertCompromisedInstantaneously() | Check for successful and immediate compromise of the attack step.
+| assertCompromisedWithEffort() | Check for successful compromise of the attack step but only after some effort/time is spent.
+| assertCompromisedInstantaneouslyFrom() | Same as assertCompromisedInstantaneously from specified parent attack step.
+| assertCompromisedWithEffortFrom() | Same as assertCompromisedWithEffort from specified parent attack step.
+
+```
