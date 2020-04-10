@@ -1,4 +1,4 @@
-_For instruction on how to run test cases, see [Compiling](https://github.com/mal-lang/mal-documentation/wiki/Compiling)._
+_For instruction on how to run tests, see [Compiling](https://github.com/mal-lang/mal-documentation/wiki/Compiling)._
 
 # Overview
 After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are written with JUnit.
@@ -9,9 +9,9 @@ MAL test cases conventionally follow a 4-part structure:
 3. Specify the attacker's starting point(s).
 4. Run the simulation and test assertions.
 
-There are two distinct styles of test case definitions, sequential and model-based. The sequential style follows the 4-part structure for every test case. They are easy to write and follow, making it good for beginners. The sequential style has a lot of redundancy, however, and takes longer to write. The model-based style is more streamlined but potentially more difficult to follow when starting out.
+There are two distinct styles of test case definitions, waterfall and model-based. The waterfall style follows the 4-part structure for every test case. They are easy to write and follow, making it good for beginners. The waterfall style, however, has a lot of redundancy and takes longer to write. The model-based style is more streamlined but potentially more difficult to follow when starting out.
 
-# Writing Test Cases
+# The Test File
 ## Setting Up
 ### Complete Test File Skeleton
 ```
@@ -98,8 +98,28 @@ MyAsset assetName = new MyAsset("NameForTestPrintOuts");
 Each non-abstract `Asset` defined with MAL has its own Java class definition. They are instantiated like regular Java objects. The string `NameForTestPrintOuts` represents the object instance in test log printouts.
 
 ## Define Associations
+```
+Computer computer = new Computer("Linux");
+User alice = new User("Alice");
+
+Computer.addUsers(alice);
+// alice.addComputers(computer);
+```
+
+Every asset has an automatically generated add function for every association. Their names are determined by the roles defined in the MAL specifications. Add functions always have the form `add<Role>`, where the first letter of the role name is __always capitalized_.
+
 ## Specify Attacker Starting Points
+```
+Attacker attacker = new Attacker();
+attacker.addAttackPoint(computer.attemptToHack);
+```
+**One** attacker object must be instantiated for **every test case**. The `addAttackPoint` function is used to specify which attack steps are compromised upon starting the simulation. In this example, `attemptToHack` is an attack step for an instantiated Computer asset.
+
 ## Run the Simulation and Test Assertions
+```
+attacker.attack();
+```
+
 | Assertion method | Description
 | --- | --- |
 | assertUncompromised() | Check for unsuccessful compromise of the attack step.
@@ -110,7 +130,7 @@ Each non-abstract `Asset` defined with MAL has its own Java class definition. Th
 | assertCompromisedWithEffortFrom() | Same as assertCompromisedWithEffort from specified parent attack step.
 
 ## Test Case Styles
-### Sequential
+### Waterfall
 ### Model-based
 
 The first step, the instantiation of the assets is done by created new instances of the Java classes corresponding to the assets and specifying boolean values for their defenses, if any. Second, the establishment of the connections between those assets is done by using the corresponding "add" function, which is provided by the compiler, to add a connection between two instances. The alias of the corresponding endpoint for each association, as specified on the MAL specification, is used as the name of the add function that must be used for the corresponding asset. Finally, the assertions are performed, again by using the compiler provided assert methods, on the attack steps of the assets instances and could be one among the ones found on Table \ref{table:assertions}.
