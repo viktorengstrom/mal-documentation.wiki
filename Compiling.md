@@ -44,7 +44,3 @@ This solely compiles MAL specifications into `.java` source code files. The file
 mvn test-compile
 ```
 This compiles MAL specifications into `.java` source code files. Also compiles those into `.class` files together with any unit test files found. The Java source files are found under `<project>/target/generated-test-sources` and the class files under `<project>/target/test-classes`. No tests are run with this command.
-
-
-
-Several files will be created in the specified output folder. One of these is the html file, which can be opened in a web browser to visually represent the attack graph. The attack graph's large circles are the assets, the small circles are the attack steps and the squares are defences.
