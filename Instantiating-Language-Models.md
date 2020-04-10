@@ -93,8 +93,28 @@ This function is executed after each test case. The code above clears out all li
 
 ## Writing Test Cases
 ### Complete Test Case Example
-TODO
+```
+@Test
+@DisplayName("An example test case")
+public void testExampleCase() {
+    // Create assets
+    Computer computer = new Computer("Linux");
+    User alice = new User("Alice");
 
+    // Create associations
+    Computer.addUsers(alice);
+
+    // Create attacker
+    Attacker attacker = new Attacker();
+    attacker.addAttackPoint(computer.attemptToHack);
+
+    // Run simulation and test assumptions
+    attacker.attack();
+
+    computer.compromised.assertCompromisedInstantaneously();
+    alice.hacked.assertCompromisedInstantaneously();
+}
+```
 ### Dissecting the Test Case
 #### Instantiating Assets
 ```
@@ -127,8 +147,9 @@ attacker.addAttackPoint(computer.attemptToHack);
 attacker.attack();
 
 computer.hacked.assertCompromisedInstantaneously();
+alice.hacked.assertCompromisedInstantaneously();
 ```
-Calling `attack()` for the Attacker object without parameters starts the simulation. **Nothing will happen unless this is called**. The last step is to write assertion clauses. These check whether the specified attack steps were reachable or unreachable. The test succeeds if all results conformed to the assertions. The test fails if at least one contradiction is produced. In this example, the attacker starts by attempting to hack a computer asset. The assertion checks if the corresponding `hacked` steps was reached as expected.
+Calling `attack()` for the Attacker object without parameters starts the simulation. **Nothing will happen unless this is called**. The last step is to write assertion clauses. These check whether the specified attack steps were reachable or unreachable. The test succeeds if all results conformed to the assertions. The test fails if at least one contradiction is produced. In this example, the attacker starts by attempting to hack a computer. The assertion checks if the corresponding `compromised` step was reached as expected. Then, it checks whether the user, Alice, was `hacked` as a result.
 
 ## Assertion Methods
 | Assertion method | Description
