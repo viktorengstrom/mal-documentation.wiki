@@ -1,36 +1,48 @@
-The compiler generates Java code from the MAL specification. More details regarding compilation can be found in the MAL Compiler User Guide and in the [GIT repository](https://github.com/mal-lang). MAL is compiled with the following commands:
+# Installation
 
-| Assertion method | Description
-| --- | --- |
-| assertUncompromised() | Check for unsuccessful compromise of the attack step.
-| assertUncompromisedFrom(parent) | Check for unsuccessful compromise of the attack step from the specified parent attack step.
-| assertCompromisedInstantaneously() | Check for successful and immediate compromise of the attack step.
-| assertCompromisedWithEffort() | Check for successful compromise of the attack step but only after some effort/time is spent.
-| assertCompromisedInstantaneouslyFrom() | Same as assertCompromisedInstantaneously from specified parent attack step.
-| assertCompromisedWithEffortFrom() | Same as assertCompromisedWithEffort from specified parent attack step.
+Installation regarding the compiler and setting up MAL project can be found in the [exampleLang README](https://github.com/mal-lang/exampleLang).
 
+# Compilation primer
+_For detailed instructions, see [exampleLang](https://github.com/mal-lang/exampleLang)._
+
+## Compile and run unit tests
 ```
-java -cp mal-compiler-0.0.X.jar se.kth.mal.Master -i <input_path>  
--o <ouput_path> -p <package_name> -t <tests_path>
+mvn test
+```
+Generates `.java` files from the MAL specifications and outputs them into `<project>/target/generated-test-sources`. Also compiles the language source files together with any unit test code found. Finally runs the unit tests.
+
+## Compile and run a specific test file
+```
+mvn test -Dtest=TestMyLanguage
+```
+Same as `mvn test` except only the test cases defined in `TestMyLanguage.java` are run.
+
+## Compile and run a specific test case
+```
+mvn test -Dtest=TestMyLanguage#myTestCase
+```
+Same as `mvn test` except only the test case `myTestCase` defined in `TestMyLanguage.java` is run.
+
+## Build for securiCAD
+```
+mvn clean package -PsecuriCAD
+```
+The result will be a `.jar` file found in `<project>/target`. To skip running tests, add `-Dmaven.test.skip=true`.
+
+Building a securiCAD package requires access to foreseeti's Maven repository. Contact [support@foreseeti.com](mailto:support@foreseeti.com) to request access.
+
+## Generate Java source
+```
+mvn generate-test-sources
+```
+This solely compiles MAL specifications into `.java` source code files. The files are found under `<project>/target/generated-test-sources`.
+
+## Generate and compile Java source
+```
+mvn test-compile
+```
+This compiles MAL specifications into `.java` source code files. Also compiles those into `.class` files together with any unit test files found. The Java source files are found under `<project>/target/generated-test-sources` and the class files under `<project>/target/test-classes`. No tests are run with this command.
 
 
-usage: 
- X to be replaced by the version number. 
- -f,--foreseeti       flag to use foreseeti backend
- -i,--input <arg>     input mal file path
- -o,--output <arg>    output folder path for generated code
- -p,--package <arg>   package name of generated code
- -t,--tests <arg>     output folder path for generated test code
- -v,--visual <arg>    icons for visualization
-```
-
-The output of a successful compilation will look like:
-```
->>> Using MAL Compiler <<<
-Reading from <input>.malinc
-...
-Attempting to write the TTC Config File...
-Complete
-```
 
 Several files will be created in the specified output folder. One of these is the html file, which can be opened in a web browser to visually represent the attack graph. The attack graph's large circles are the assets, the small circles are the attack steps and the squares are defences.
