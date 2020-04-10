@@ -1,7 +1,7 @@
 _For instruction on how to run tests, see [Compiling](https://github.com/mal-lang/mal-documentation/wiki/Compiling)._
 
 # Overview
-After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are written with JUnit.
+After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are written with JUnit. Test case files should be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory. Additionally, test case filenames must always begin with `Test`.
 
 MAL test cases conventionally follow a 4-part structure:
 1. Instantiate assets as Java objects.
