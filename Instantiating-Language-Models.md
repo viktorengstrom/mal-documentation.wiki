@@ -9,7 +9,7 @@ After the MAL specifications are created, it is time to instantiate models and v
 3. [Specify the attacker's starting point(s)](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#specify-attacker-starting-points).
 4. [Run the simulation and test assertions](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#run-the-simulation-and-test-assertions).
 
-There are two distinct styles of test case definitions, waterfall and model-based. The waterfall style follows the 4-part structure for every test case. They are easy to write and follow, making it good for beginners. The waterfall style, however, has a lot of redundancy and takes longer to write. The model-based style is more streamlined but potentially more difficult to follow when starting out.
+There are two distinct styles of test case definitions, [waterfall](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#waterfall) and [model-based](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#model-based). The waterfall style follows the 4-part structure for every test case. They are easy to write and follow, making it good for beginners. The waterfall style, however, has a lot of redundancy and takes longer to write. The model-based style is more streamlined but potentially more difficult to follow when starting out.
 
 # The Test File
 ## Setting Up
@@ -127,10 +127,11 @@ public void testExampleCase() {
 #### Instantiating Assets
 ```
 // Generic syntax
-// MyAsset assetName = new MyAsset("NameForTestPrintOuts");
+// MyAsset assetName = new MyAsset("NameForTestPrintOuts", defense1, [...], defensen);
 
 // Example
-Computer computer = new Computer("Linux");
+Computer computer = new Computer("Linux", false);
+// Computer computer = new Computer("Linux", true);
 ```
 Each non-abstract `Asset` defined with MAL has its own Java class definition. They are instantiated like regular Java objects. The string `NameForTestPrintOuts` represents the object instance in test log printouts.
 
@@ -161,7 +162,7 @@ attacker.attack();
 computer.hacked.assertCompromisedInstantaneously();
 alice.hacked.assertCompromisedInstantaneously();
 ```
-Calling `attack()` for the Attacker object without parameters starts the simulation. **Nothing will happen unless this is called**. The last step is to write assertion clauses. These check whether the specified attack steps were reachable or unreachable. The test succeeds if all results conformed to the assertions. The test fails if at least one contradiction is produced. In this example, the attacker starts by attempting to hack a computer. The assertion checks if the corresponding `compromised` step was reached as expected. Then, it checks whether the user, Alice, was `hacked` as a result.
+Calling `attack()` for the Attacker object without parameters starts the simulation. **Nothing will happen unless this is called**. The last step is to write [assertion clauses](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#assertion-methods). These check whether the specified attack steps were reachable or unreachable. The test succeeds if all results conformed to the assertions. The test fails if at least one contradiction is produced. In this example, the attacker starts by attempting to hack a computer. The assertion checks if the corresponding `compromised` step was reached as expected. Then, it checks whether the user, Alice, was `hacked` as a result.
 
 ## Assertion Methods
 | Assertion method | Description
