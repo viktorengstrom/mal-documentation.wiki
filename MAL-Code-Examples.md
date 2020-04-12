@@ -1,4 +1,5 @@
-_This page contains MAL source code examples. For a syntax overview, see [MAL Syntax](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Syntax#MAL-Symbols)._
+_This page contains MAL source code examples. For a syntax overview, see [MAL Syntax](https://github.com/mal-lang/mal-documentation/wiki/MAL-Syntax#MAL-Symbols)._
+
 
 # Basic MAL Example
 
