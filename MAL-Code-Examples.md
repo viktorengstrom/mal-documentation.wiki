@@ -33,6 +33,8 @@ _This page contains MAL source code examples. For a syntax overview, see [MAL Sy
 
 [- MAL Symbols](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#mal-symbols)
 
+[-- Leads to (->)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#leads-to--)
+
 [-- Append (+>)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#append-)
 
 [-- OR-step (|)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#or-step-)
