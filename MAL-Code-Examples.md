@@ -27,7 +27,7 @@ _This page contains MAL source code examples. For a syntax overview, see [MAL Sy
 
 [-- Let](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#let)
 
-[-- Association](https://github.com/viktmal-langrengstrom/mal-documentation/wiki/MAL-Code-Examples#association)
+[-- Association](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#association)
 
 
 
