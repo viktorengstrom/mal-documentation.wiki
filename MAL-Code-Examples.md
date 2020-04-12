@@ -3,73 +3,73 @@ _This page contains MAL source code examples. For a syntax overview, see [MAL Sy
 # Table of contents
 [Basic MAL Example](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#basic-mal-example)
 
-[MAL Demonstrations](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#mal-demonstrations)
+[MAL Demonstrations](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#mal-demonstrations)
 
-[- Language Constituents](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#language-constituents)
+[- Language Constituents](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#language-constituents)
 
-[-- Define](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#define)
+[-- Define](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#define)
 
-[-- Include](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#include)
+[-- Include](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#include)
 
-[-- Category](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#category)
+[-- Category](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#category)
 
-[-- Asset](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#asset)
+[-- Asset](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#asset)
 
-[-- Extends](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#extends)
+[-- Extends](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#extends)
 
-[-- Abstract asset](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#abstract-asset)
+[-- Abstract asset](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#abstract-asset)
 
-[-- User info](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#user-info)
+[-- User info](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#user-info)
 
-[-- Developer info](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#developer-info)
+[-- Developer info](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#developer-info)
 
-[-- Modeler info](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#modeler-info)
+[-- Modeler info](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#modeler-info)
 
-[-- Let](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#let)
+[-- Let](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#let)
 
-[-- Association](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#association)
+[-- Association](https://github.com/viktmal-langrengstrom/mal-documentation/wiki/MAL-Code-Examples#association)
 
 
 
-[- MAL Symbols](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#mal-symbols)
+[- MAL Symbols](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#mal-symbols)
 
-[-- Append (+>)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#append-)
+[-- Append (+>)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#append-)
 
-[-- OR-step (|)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#or-step-)
+[-- OR-step (|)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#or-step-)
 
-[-- AND-step (&)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#and-step)
+[-- AND-step (&)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#and-step)
 
-[-- Defense (\#)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#defense-)
+[-- Defense (\#)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#defense-)
 
-[-- Existence (E)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#existence-e)
+[-- Existence (E)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#existence-e)
 
-[-- Non-existence (!E)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#non-existence-e)
+[-- Non-existence (!E)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#non-existence-e)
 
-[-- Require (<-)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#require--)
+[-- Require (<-)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#require--)
 
-[-- TypeOf ([])](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#typeof-)
+[-- TypeOf ([])](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#typeof-)
 
-[-- Union (\\/)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#union)
+[-- Union (\\/)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#union)
 
-[-- Intersection (/\\)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#intersection-)
+[-- Intersection (/\\)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#intersection-)
 
-[-- Difference (-)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#difference-)
+[-- Difference (-)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#difference-)
 
-[-- Collect operator (X.A)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#collect-operator-xa)
+[-- Collect operator (X.A)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#collect-operator-xa)
 
-[-- Transitive operator (X*.A)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#transitive-operator-xa)
+[-- Transitive operator (X*.A)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#transitive-operator-xa)
 
-[-- Let substitution (X().A)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#let-substitution-xa)
+[-- Let substitution (X().A)](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#let-substitution-xa)
 
-[-- Hidden step](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#hidden-step)
+[-- Hidden step](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#hidden-step)
 
-[-- Debug step](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#-debug-step)
+[-- Debug step](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#-debug-step)
 
-[-- Trace origin](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#trace-origin)
+[-- Trace origin](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#trace-origin)
 
-[-- Risk type](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#risk-type)
+[-- Risk type](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#risk-type)
 
-[-- ](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#)
+[-- ](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#)
 
 
 # Basic MAL Example
