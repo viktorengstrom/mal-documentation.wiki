@@ -1,13 +1,13 @@
 _For instruction on how to run tests, see [Compiling](https://github.com/mal-lang/mal-documentation/wiki/Compiling)._
 
 # Overview
-After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are written with JUnit. Test case files should be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory. Additionally, test case filenames must always begin with `Test`.
+After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are executed with JUnit. Test case files must, therefore, be [structured accordingly](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#complete-test-file-skeleton). Test case files should be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory. Additionally, test case filenames must always begin with `Test`.
 
-MAL test cases conventionally follow a 4-part structure:
-1. Instantiate assets as Java objects.
-2. Define associations.
-3. Specify the attacker's starting point(s).
-4. Run the simulation and test assertions.
+[MAL test cases](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#complete-test-case-example) conventionally follow a 4-part structure:
+1. [Instantiate assets as Java objects](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#instantiating-assets).
+2. [Define associations](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#define-associations).
+3. [Specify the attacker's starting point(s)](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#specify-attacker-starting-points).
+4. [Run the simulation and test assertions](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#run-the-simulation-and-test-assertions).
 
 There are two distinct styles of test case definitions, waterfall and model-based. The waterfall style follows the 4-part structure for every test case. They are easy to write and follow, making it good for beginners. The waterfall style, however, has a lot of redundancy and takes longer to write. The model-based style is more streamlined but potentially more difficult to follow when starting out.
 
@@ -48,7 +48,11 @@ public class Test<SameAsFileName> {
 ### Dissecting the Test File Skeleton
 #### Package Definition
 ```
-package <SameAsLanguageID>.test;
+// Generic syntax
+//package <SameAsLanguageID>.test;
+
+// Example
+package com.lang.example.test;
 ```
 The first line in each file should be the package definition. This is the same as the project ID for the MAL project excecpt `.test` is appended.
 
@@ -67,7 +71,10 @@ The appropriate JUnit components must be imported to run tests. The `Test` compo
 
 #### Test Class Declaration
 ```
-public class Test<SameAsFileName> {...}
+// Generic syntax
+// public class Test<SameAsFileName> {...}
+
+public class TestExampleLang {...}
 ```
 Defines the class containing test case definitions. The class name must be identical to the file name, excluding the file extension.
 
@@ -98,7 +105,8 @@ This function is executed after each test case. The code above clears out all li
 @DisplayName("An example test case")
 public void testExampleCase() {
     // Create assets
-    Computer computer = new Computer("Linux");
+    Computer computer = new Computer("Linux", false); // Disable some defense
+    // Computer computer = new Computer("Linux", true); // Enable some defense
     User alice = new User("Alice");
 
     // Create associations
@@ -115,10 +123,14 @@ public void testExampleCase() {
     alice.hacked.assertCompromisedInstantaneously();
 }
 ```
-### Dissecting the Test Case
+### Dissecting the Test Case Example
 #### Instantiating Assets
 ```
-MyAsset assetName = new MyAsset("NameForTestPrintOuts");
+// Generic syntax
+// MyAsset assetName = new MyAsset("NameForTestPrintOuts");
+
+// Example
+Computer computer = new Computer("Linux");
 ```
 Each non-abstract `Asset` defined with MAL has its own Java class definition. They are instantiated like regular Java objects. The string `NameForTestPrintOuts` represents the object instance in test log printouts.
 
@@ -133,7 +145,7 @@ Computer.addUsers(alice);
 
 Every asset has an automatically generated add function for every association. Their names are determined by the roles defined in the MAL specifications. Add functions always have the form `add<Role>`, where the first letter of the role name is __always capitalized_.
 
-#### Specify Attacker Starting Points
+#### Specify Attacker Starting Point(s)
 ```
 Attacker attacker = new Attacker();
 attacker.addAttackPoint(computer.attemptToHack);
