@@ -1,5 +1,50 @@
 _For instruction on how to run tests, see [Compiling](https://github.com/mal-lang/mal-documentation/wiki/Compiling)._
 
+# Table of Contents
+[Overview](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#overview)
+
+[The Test File](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#the-test-file)
+
+[- Setting up](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#setting-up)
+
+[-- Complete Test File Skeleton](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#complete-test-file-skeleton)
+
+[-- Dissecting the Test File Skeleton](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#dissecting-the-test-file-skeleton)
+
+[--- Package Definition](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#package-definition)
+
+[--- Import Statements](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#import-statements)
+
+[--- Test Class Declaration](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#test-class-declaration)
+
+[--- Test Case Definition](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#test-case-definition)
+
+[- Writing Test Cases](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#writing-test-cases)
+
+[-- Complete Test Case Example](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#complete-test-case-example)
+
+[-- Dissecting the Test Case Example](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#dissecting-the-test-case-example)
+
+[--- Instantiating Assets](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#instantiating-assets)
+
+[--- Define Associations](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#define-associations)
+
+[--- Specify Attacker Starting Point(s)](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#specify-attacker-starting-points)
+
+[--- Run the Simulation and Test Assertions](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#run-the-simulation-and-test-assertions)
+
+[- Assertion Methods](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#assertion-methods)
+
+[- Test Case Styles](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#test-case-styles)
+
+[-- Waterfall](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#waterfall)
+
+[--- Waterfall Example](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#waterfall-example)
+
+[-- Model-based](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#model-based)
+
+[--- Model-based Example](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#model-based-example)
+
 # Overview
 After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are executed with JUnit. Test case files must, therefore, be [structured accordingly](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#complete-test-file-skeleton). Additionally, test case files must be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory in accordance with the [Apache Maven project structure](https://github.com/mal-lang/exampleLang#examplelang). Finally, test case filenames must always begin with `Test`, e.g., `TestExampleLang.java`.
 
