@@ -1,15 +1,15 @@
 _For instruction on how to run tests, see [Compiling](https://github.com/mal-lang/mal-documentation/wiki/Compiling)._
 
 # Overview
-After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are executed with JUnit. Test case files must, therefore, be [structured accordingly](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#complete-test-file-skeleton). Additionally, test case files must be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory in accordance with the [Apache Maven project structure](https://github.com/mal-lang/exampleLang#examplelang). Finally, test case filenames must always begin with `Test`, e.g., `TestExampleLang.java`.
+After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are executed with JUnit. Test case files must, therefore, be [structured accordingly](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#complete-test-file-skeleton). Additionally, test case files must be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory in accordance with the [Apache Maven project structure](https://github.com/mal-lang/exampleLang#examplelang). Finally, test case filenames must always begin with `Test`, e.g., `TestExampleLang.java`.
 
-[MAL test cases](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#complete-test-case-example) conventionally follow a 4-part structure:
-1. [Instantiate assets as Java objects](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#instantiating-assets).
-2. [Define associations](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#define-associations).
-3. [Specify the attacker's starting point(s)](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#specify-attacker-starting-points).
-4. [Run the simulation and test assertions](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#run-the-simulation-and-test-assertions).
+[MAL test cases](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#complete-test-case-example) conventionally follow a 4-part structure:
+1. [Instantiate assets as Java objects](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#instantiating-assets).
+2. [Define associations](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#define-associations).
+3. [Specify the attacker's starting point(s)](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#specify-attacker-starting-points).
+4. [Run the simulation and test assertions](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#run-the-simulation-and-test-assertions).
 
-There are two distinct styles of test case definitions, [waterfall](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#waterfall) and [model-based](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#model-based). The waterfall style follows the 4-part structure for every test case. They are easy to write and follow, making it good for beginners. The waterfall style, however, has a lot of redundancy and takes longer to write. The model-based style is more streamlined but potentially more difficult to follow when starting out.
+There are two distinct styles of test case definitions, [waterfall](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#waterfall) and [model-based](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#model-based). The waterfall style follows the 4-part structure for every test case. They are easy to write and follow, making it good for beginners. The waterfall style, however, has a lot of redundancy and takes longer to write. The model-based style is more streamlined but potentially more difficult to follow when starting out.
 
 # The Test File
 ## Setting Up
@@ -116,7 +116,7 @@ public void testExampleCase() {
     Attacker attacker = new Attacker();
     attacker.addAttackPoint(computer.attemptToHack);
 
-    // Run simulation and test assumptions
+    // Run simulation and test assertions
     attacker.attack();
 
     computer.compromised.assertCompromisedInstantaneously();
@@ -167,7 +167,7 @@ attacker.attack();
 computer.hacked.assertCompromisedInstantaneously();
 alice.hacked.assertCompromisedInstantaneously();
 ```
-Calling `attack()` for the Attacker object without parameters starts the simulation. **Nothing will happen unless this is called**. The last step is to write [assertion clauses](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#assertion-methods). These check whether the specified attack steps were reachable or unreachable. The test succeeds if all results conformed to the assertions. The test fails if at least one contradiction is produced. In this example, the attacker starts by attempting to hack a computer. The assertion checks if the corresponding `compromised` step was reached as expected. Then, it checks whether the user, Alice, was `hacked` as a result.
+Calling `attack()` for the Attacker object without parameters starts the simulation. **Nothing will happen unless this is called**. The last step is to write [assertion clauses](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#assertion-methods). These check whether the specified attack steps were reachable or unreachable. The test succeeds if all results conformed to the assertions. The test fails if at least one contradiction is produced. In this example, the attacker starts by attempting to hack a computer. The assertion checks if the corresponding `compromised` step was reached as expected. Then, it checks whether the user, Alice, was `hacked` as a result.
 
 ## Assertion Methods
 | Assertion method | Description
@@ -181,31 +181,62 @@ Calling `attack()` for the Attacker object without parameters starts the simulat
 
 ## Test Case Styles
 ### Waterfall
-### Model-based
+The waterfall style is when the 4-step structure is repeated for every test case. It is also the same one demonstrated on this page. Waterfall test cases are easy to write and follow. However, they tend to be lengthy and contain a lot of redundancy. The waterfall style is, therefore, only recommended for practicing the basics. Other styles, such as the [model-based style](https://github.com/mal-lang/mal-documentation/wiki/Instantiating-Language-Models#model-based), should be used eventually.
 
-The first step, the instantiation of the assets is done by created new instances of the Java classes corresponding to the assets and specifying boolean values for their defenses, if any. Second, the establishment of the connections between those assets is done by using the corresponding "add" function, which is provided by the compiler, to add a connection between two instances. The alias of the corresponding endpoint for each association, as specified on the MAL specification, is used as the name of the add function that must be used for the corresponding asset. Finally, the assertions are performed, again by using the compiler provided assert methods, on the attack steps of the assets instances and could be one among the ones found on Table \ref{table:assertions}.
+#### Waterfall Example
+```
+@Test
+@DisplayName("A waterfall example")
+public void testExampleCase() {
+    // Create assets
+    Computer computer = new Computer("Linux", false);
+    User alice = new User("Alice");
 
-Below is an example of a simple test case in which the three different sections described above are shown:
-```Section 1: Asset instantiation
-Teacher teach = new Teacher("Teach");
-Computer teachComp = new Computer("TeacherComputer", true);
-Firewall firewall = new Firewall("Firewall");
+    // Create associations
+    Computer.addUsers(alice);
 
-Section 2: Asset connections and attacker creation
-teach.addTeacherComputer(teachComp);
-teachComp.addFirewall(firewall);
+    // Create attacker
+    Attacker attacker = new Attacker();
+    attacker.addAttackPoint(computer.attemptToHack);
 
-Attacker attacker = new Attacker();
-attacker.addAttackPoint(teachComp.malwareInfection);
-attacker.attack(); // Start simulation 
+    // Run simulation and test assertions
+    attacker.attack();
 
-Section 3: Assertions
-teachComp.interceptTraffic.assertCompromisedInstantaneously();
-teachComp.retrievePassword.assertUncompromised();
+    computer.compromised.assertCompromisedInstantaneously();
+    alice.hacked.assertCompromisedInstantaneously();
+}
 ```
 
-It must be noted that a DSL project in MAL is in fact a Java Maven project. The test case .java files should be placed under the src/test/java directory and have the word "Test" in their filenames.
+### Model-based
+The model-based, or object-oriented, style creates additional private classes within the test class. These are referred to as models. Models can, for example, instantiate and associate any number of pre-defined assets according to parameters sent to constructors. This style is very efficient when many test cases require similar, and possibly complex, setups. The drawback with this style is that test cases can become more difficult to follow, especially when handed to other developers.
 
-For the test case(s) to be run and the simulations results to be produced it is needed to compile and run the DSL's Maven project of the language using the following command in the terminal:
+#### Model-based Example
+```
+private class ComputerModel{
+    // Basic assets + associations model
+    public final User alice = new User("Alice");
+    public Computer computer;
 
-`mvn clean install`
+    public ComputerModel(boolean isDefended){
+        computer = new Computer("Linux", defended)
+        computer.addUsers(alice);
+    }
+}
+
+@Test
+@DisplayName("A model-based example")
+public void testExampleCase() {
+    // Create model (assets + associations)
+    ComputerModel model = new ComputerModel(false);
+
+    // Create attacker
+    Attacker attacker = new Attacker();
+    attacker.addAttackPoint(model.computer.attemptToHack);
+
+    // Run simulation and test assertions
+    attacker.attack();
+
+    model.computer.compromised.assertCompromisedInstantaneously();
+    model.alice.hacked.assertCompromisedInstantaneously();
+}
+```
