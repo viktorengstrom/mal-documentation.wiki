@@ -263,7 +263,7 @@ private class ComputerModel{
     public Computer computer;
 
     public ComputerModel(boolean isDefended){
-        computer = new Computer("Linux", defended)
+        computer = new Computer("Linux", isDefended)
         computer.addUsers(alice);
     }
 }
