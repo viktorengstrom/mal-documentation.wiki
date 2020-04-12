@@ -69,8 +69,6 @@ _This page contains MAL source code examples. For a syntax overview, see [MAL Sy
 
 [-- Risk type](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#risk-type)
 
-[-- ](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#)
-
 
 # Basic MAL Example
 
