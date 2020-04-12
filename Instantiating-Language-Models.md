@@ -278,7 +278,7 @@ public void testExampleCase() {
     Attacker attacker = new Attacker();
     attacker.addAttackPoint(model.computer.attemptToHack);
 
-    // Run simulation and test assertions
+    // Run simulation and test assertions (models can also include attackers and assertions!)
     attacker.attack();
 
     model.computer.compromised.assertCompromisedInstantaneously();
