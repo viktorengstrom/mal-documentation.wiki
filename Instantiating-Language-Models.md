@@ -1,7 +1,7 @@
 _For instruction on how to run tests, see [Compiling](https://github.com/mal-lang/mal-documentation/wiki/Compiling)._
 
 # Overview
-After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are executed with JUnit. Test case files must, therefore, be [structured accordingly](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#complete-test-file-skeleton). Test case files should be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory. Additionally, test case filenames must always begin with `Test`.
+After the MAL specifications are created, it is time to instantiate models and verify the domain-specific language. A model is an instantiation of some assets and the connections between them. Each model created is considered one test case. In the case of MAL, models are instantiated using Java and tests are executed with JUnit. Test case files must, therefore, be [structured accordingly](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#complete-test-file-skeleton). Additionally, test case files must be placed under the `<project>/src/test/java/<Defined>/<Project>/<ID>` directory in accordance with the [Apache Maven project structure](https://github.com/mal-lang/exampleLang#examplelang). Finally, test case filenames must always begin with `Test`, e.g., `TestExampleLang.java`.
 
 [MAL test cases](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#complete-test-case-example) conventionally follow a 4-part structure:
 1. [Instantiate assets as Java objects](https://github.com/viktorengstrom/mal-documentation/wiki/Instantiating-Language-Models#instantiating-assets).
@@ -67,7 +67,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 ```
-The appropriate JUnit components must be imported to run tests. The `Test` component is necessary for defining test cases. `AfterEach` is typically used to remove lingering objects before each test case. `DisplayName` allows for setting custom display names, commonly shown in IDEs. Any JUnit components may be imported but the three mentioned are the most common.
+The appropriate JUnit components must be imported to run tests. The `Test` component is necessary for defining tests. `AfterEach` is typically used to remove lingering objects before each test case. `DisplayName` allows for setting custom display names, commonly shown in IDEs. Any JUnit components may be imported but the three mentioned are the most common.
 
 #### Test Class Declaration
 ```
@@ -140,11 +140,16 @@ Each non-abstract `Asset` defined with MAL has its own Java class definition. Th
 Computer computer = new Computer("Linux");
 User alice = new User("Alice");
 
+// Generic syntax
+// asset1.add<Role>(asset2);
+
+
+// Example
 Computer.addUsers(alice);
-// alice.addComputers(computer);
+// alice.addComputers(computer); // Same association, reverse direction.
 ```
 
-Every asset has an automatically generated add function for every association. Their names are determined by the roles defined in the MAL specifications. Add functions always have the form `add<Role>`, where the first letter of the role name is __always capitalized_.
+Every asset has an automatically generated add function for each association. The function names are determined by the [roles](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#association) defined in the MAL specifications. Add functions always have the form `add<Role>`, where the first letter of the role name is _always capitalized_.
 
 #### Specify Attacker Starting Point(s)
 ```
