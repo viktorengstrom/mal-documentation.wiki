@@ -1,5 +1,76 @@
 _This page contains MAL source code examples. For a syntax overview, see [MAL Syntax](https://github.com/mal-lang/mal-documentation/wiki/MAL-Syntax#MAL-Symbols)._
 
+# Table of contents
+[Basic MAL Example](https://github.com/mal-lang/mal-documentation/wiki/MAL-Code-Examples#basic-mal-example)
+
+[MAL Demonstrations](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#mal-demonstrations)
+
+[- Language Constituents](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#language-constituents)
+
+[-- Define](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#define)
+
+[-- Include](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#include)
+
+[-- Category](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#category)
+
+[-- Asset](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#asset)
+
+[-- Extends](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#extends)
+
+[-- Abstract asset](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#abstract-asset)
+
+[-- User info](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#user-info)
+
+[-- Developer info](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#developer-info)
+
+[-- Modeler info](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#modeler-info)
+
+[-- Let](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#let)
+
+[-- Association](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#association)
+
+
+
+[- MAL Symbols](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#mal-symbols)
+
+[-- Append (+>)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#append-)
+
+[-- OR-step (|)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#or-step-)
+
+[-- AND-step (&)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#and-step)
+
+[-- Defense (\#)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#defense-)
+
+[-- Existence (E)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#existence-e)
+
+[-- Non-existence (!E)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#non-existence-e)
+
+[-- Require (<-)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#require--)
+
+[-- TypeOf ([])](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#typeof-)
+
+[-- Union (\\/)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#union)
+
+[-- Intersection (/\\)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#intersection-)
+
+[-- Difference (-)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#difference-)
+
+[-- Collect operator (X.A)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#collect-operator-xa)
+
+[-- Transitive operator (X*.A)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#transitive-operator-xa)
+
+[-- Let substitution (X().A)](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#let-substitution-xa)
+
+[-- Hidden step](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#hidden-step)
+
+[-- Debug step](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#-debug-step)
+
+[-- Trace origin](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#trace-origin)
+
+[-- Risk type](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#risk-type)
+
+[-- ](https://github.com/viktorengstrom/mal-documentation/wiki/MAL-Code-Examples#)
+
 
 # Basic MAL Example
 
@@ -413,7 +484,7 @@ Reaching both step1 or step2 is required to reach step3.
 Attacking an asset with multi-factor authentication requires the attacker to obtain both the password and the additional code, e.g., produced by a separate authenticator or sent via text messages to a user.
 ```
 
-### Defense
+### Defense (\#)
 ```
 // Simplified syntax
 # step1
@@ -507,7 +578,7 @@ Designates a sub-class Foo of some associated asset to perform operations on.
 The step attackLinux only affects associated computers of the LinuxMachine sub-class.
 ```
 
-### Union (\/)
+### Union (\\/)
 ```
 // Simplified syntax
 foo \/ bar
@@ -523,7 +594,7 @@ Designates the union of the sets of associated assets designated by the roles fo
 The step attackWindowsOrLinux affects all associated Windows and Linux machines.
 ```
 
-### Intersection (/\)
+### Intersection (/\\)
 ```
 // Simplified syntax
 foo /\ bar
